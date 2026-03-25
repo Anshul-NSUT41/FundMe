@@ -1,0 +1,156 @@
+forge
+
+
+
+
+🔧 Project setup (foundation pehle, warna sab girta hai)
+forge init my_project
+cd my_project
+
+-----------------------------------------------------------
+Dependencies install:
+
+forge install OpenZeppelin/openzeppelin-contracts
+forge install smartcontractkit/chainlink
+------------------------------------------------------------
+🏗 Build / Compile (code ko judge karne do)
+forge build
+
+---------------------------------------------------------------
+Clean build cache:
+
+forge clean
+---------------------------------------------------------------
+🧪 Testing (self-respect ke liye)
+
+Run all tests:
+
+forge test
+-----------------------------------------------------------------
+
+Verbose mode:
+
+forge test -vv
+
+--------------------------------------------------------------
+Specific test:
+
+forge test --match-test testFunctionName
+--------------------------------------------------------------
+🚀 Deploy (aka forge create)
+Simple deploy
+forge create src/FundMe.sol:FundMe \
+  --rpc-url $RPC_URL \
+  --private-key $PRIVATE_KEY
+--------------------------------------------------------------
+Constructor ke saath
+forge create src/MyContract.sol:MyContract \
+  --constructor-args 10 "hello" \
+  --rpc-url $RPC_URL \
+  --private-key $PRIVATE_KEY
+--------------------------------------------------------------
+Verify ke saath
+forge create src/FundMe.sol:FundMe \
+  --rpc-url $RPC_URL \
+  --private-key $PRIVATE_KEY \
+  --etherscan-api-key $ETHERSCAN_KEY \
+  --verify
+--------------------------------------------------------------
+📜 Script-based deploy (real devs ka weapon)
+
+Run script:
+
+forge script script/Deploy.s.sol
+-------------------------------------------------------------
+
+Dry run:
+
+forge script script/Deploy.s.sol --rpc-url $RPC_URL
+--------------------------------------------------------------
+
+Broadcast (actual deploy):
+
+forge script script/Deploy.s.sol \
+  --rpc-url $RPC_URL \
+  --broadcast \
+  --private-key $PRIVATE_KEY
+--------------------------------------------------------------
+
+With verification:
+
+forge script script/Deploy.s.sol \
+  --rpc-url $RPC_URL \
+  --broadcast \
+  --verify \
+  --etherscan-api-key $ETHERSCAN_KEY
+--------------------------------------------------------------
+☎️ Contract interaction (cast commands)
+Read-only call
+cast call <CONTRACT_ADDRESS> \
+  "getPrice()(uint256)" \
+  --rpc-url $RPC_URL
+--------------------------------------------------------------
+Write / transaction call
+cast send <CONTRACT_ADDRESS> \
+  "fund()" \
+  --value 0.1ether \
+  --rpc-url $RPC_URL \
+  --private-key $PRIVATE_KEY
+--------------------------------------------------------------
+Function with args
+cast send <ADDR> \
+  "setNumber(uint256)" 42 \
+  --rpc-url $RPC_URL \
+  --private-key $PRIVATE_KEY
+--------------------------------------------------------------
+🔍 Utility commands (life savers)
+
+ETH balance:
+
+cast balance <ADDRESS> --rpc-url $RPC_URL
+
+
+Convert units:
+
+cast to-wei 1 ether
+cast from-wei 1000000000000000000 ether
+
+
+Keccak hash:
+
+cast keccak "hello"
+
+
+ABI encode:
+
+cast abi-encode "set(uint256)" 10
+
+🌍 Network & wallet stuff
+
+Check chain id:
+
+cast chain-id --rpc-url $RPC_URL
+
+
+Wallet address from private key:
+
+cast wallet address $PRIVATE_KEY
+
+🧠 ENV variables (PLEASE use these)
+export RPC_URL="https://sepolia.infura.io/v3/XXXX"
+export PRIVATE_KEY="0xabc..."
+export ETHERSCAN_KEY="XXXX"
+--------------------------------------------------------------
+🧠 One-line mental map (yaad rakh)
+
+build → compile
+
+test → safe hai ya nahi
+
+create → single contract deploy
+
+script → serious deploys
+
+cast call → read
+
+cast send → write
