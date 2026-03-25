@@ -1,66 +1,125 @@
-## Foundry
+# 🍽️ FundMe – Food Donation Platform
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+## 🚀 Overview
 
-Foundry consists of:
+FundMe is a decentralized web platform designed to connect food donors with those in need. It enables users to contribute funds transparently using blockchain technology, ensuring trust, accountability, and traceability in donations.
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+---
 
-## Documentation
+## ✨ Features
 
-https://book.getfoundry.sh/
+* 💸 Secure donations using blockchain
+* 🔗 Smart contract integration (Foundry)
+* 🌐 Modern frontend built with Next.js & Tailwind CSS
+* 🔐 Wallet connection via MetaMask
+* 📊 Transparent transaction tracking
 
-## Usage
+---
 
-### Build
+## 🛠️ Tech Stack
 
-```shell
-$ forge build
+**Frontend:**
+
+* Next.js
+* TypeScript
+* Tailwind CSS
+* wagmi / viem
+
+**Blockchain:**
+
+* Solidity
+* Foundry
+
+**Tools & Others:**
+
+* MetaMask
+* Git & GitHub
+
+---
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/FundMe.git
+cd FundMe
 ```
 
-### Test
+### 2. Install dependencies
 
-```shell
-$ forge test
+```bash
+npm install
 ```
 
-### Format
+### 3. Run the frontend
 
-```shell
-$ forge fmt
+```bash
+npm run dev
 ```
 
-### Gas Snapshots
+---
 
-```shell
-$ forge snapshot
+## 🔗 Smart Contract Setup
+
+### Compile contracts
+
+```bash
+forge build
 ```
 
-### Anvil
+### Deploy contracts
 
-```shell
-$ anvil
+```bash
+forge script script/Deploy.s.sol --rpc-url <YOUR_RPC_URL> --private-key <YOUR_PRIVATE_KEY> --broadcast
 ```
 
-### Deploy
+---
 
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
+## 🧪 Usage
+
+1. Connect your wallet (MetaMask)
+2. Enter donation amount
+3. Confirm transaction
+4. Track donation on blockchain
+
+---
+
+## 📂 Project Structure
+
+```
+FundMe/
+│── frontend/        # Next.js frontend
+│── src/             # Solidity contracts
+│── script/          # Deployment scripts
+│── test/            # Contract tests
+│── lib/             # Dependencies
 ```
 
-### Cast
+---
 
-```shell
-$ cast <subcommand>
-```
+## 📌 Future Improvements
 
-### Help
+* 🏥 NGO verification system
+* 📱 Mobile responsiveness improvements
+* 📊 Donation analytics dashboard
+* 🌍 Multi-chain support
 
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Feel free to fork the repo and submit a pull request.
+
+---
+
+## 📜 License
+
+This project is licensed under the MIT License.
+
+---
+
+## 🙌 Acknowledgements
+
+* Open-source community
+* Foundry & Ethereum ecosystem
